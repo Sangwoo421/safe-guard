@@ -1,20 +1,55 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
   }
 }
 
+.html, body {
+  background: url(./Image/ShootingStar.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.lottie-container {
+  position: fixed; /* 애니메이션을 화면에 고정 */
+  top: 50%; /* 애니메이션의 시작 위치 설정 */
+  left: 50%;
+  transform: translate(-50%, -50%); /* 애니메이션을 화면의 가운데로 이동 */
+} 
+
+.App{
+  background: url(./Image/ShootingStar.gif);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.modal-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* 모달이 다른 모든 콘텐츠 위에 오도록 함 */
+}
+
+.modallogin-content {
+  background: #ffffff;
+  color: black;
+  padding: 20px;
+  border-radius: 20px;
+  position: relative;
+  /* 모달 내부 콘텐츠에 대한 추가 스타일링 */
+}
+
 .App-header {
-  background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -24,15 +59,62 @@
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.header-text {
+  font-size: 18px; /* 글자 크기 */
+  color: #fff; /* 글자 색상 */
+  display: flex;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.section0 {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: rgb(255, 255, 255);
 }
+
+.sectionImage1 {
+  position: absolute;
+  width: 369px;
+  height: 469px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sectionImage2 {
+  position: absolute;
+  width: 369px;
+  height: 469px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sectionImage3 {
+  position: absolute;
+  width: 369px;
+  height: 469px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.sectionImage4 {
+  position: absolute;
+  width: 369px;
+  height: 469px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.section1 {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+
