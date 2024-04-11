@@ -6,20 +6,34 @@ import LottieAnimation from '../Lottie/LottieAnimation.js';
 import animationData from '../Lottie/animation.json';
 import '../App.css';
 import './Mypage.css';
-
+import axios from 'axios';
 // eslint-disable-next-line no-restricted-globals
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+
 
 function Mypage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const userInfo = useSelector(state => state.userInfo);
+  const [videos, setVideos] = useState([]);
+
+  useEffect(() => {
+    axios.get('/api/upload/videos')
+      .then(response => {
+        console.log('비디오 데이터:', response.data);
+        setVideos(response.data);
+      })
+      .catch(error => {
+        console.error('비디오 데이터 가져오기 오류:', error);
+      });
+  }, []);
+
 
   const handleKakaoLogout = () => {
     dispatch(logoutAction());
     // 필요하다면 로그아웃 처리 후 추가 작업 수행
     navigate('/');
-  }; 
+  };
 
   return (
     <div className="Mypage-board">
@@ -66,6 +80,16 @@ function Mypage() {
           fontSize: '20px',
           fontWeight: 'bold'
         }}> {userInfo.nickname}님 환영합니다. </p>
+
+        <div style={{ position: 'absolute', top: '250px', left: '220px' }}>
+          {videos.map((video, index) => (
+            <video key={index} width="320" height="240" controls>
+              <source src={`/uploads/${video}`} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          ))}
+        </div>
+
       </header>
     </div>
   );
