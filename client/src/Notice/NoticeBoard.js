@@ -8,7 +8,7 @@ import './Notice.css';
 // eslint-disable-next-line no-restricted-globals
 import { Link, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutAction, loginAction, setUserInfo } from '../redux/action.js';
+import { logoutAction, requestLogout, loginAction, setUserInfo } from '../redux/action.js';
 
 function NoticeBoard() {
   const [notices, setNotices] = useState([]);
@@ -47,7 +47,7 @@ function NoticeBoard() {
   useEffect(() => {
     const fetchNotices = async () => {
       try {
-        const response = await fetch('http://220.69.241.126:8080/api/notices/');
+        const response = await fetch('/api/notices/');
         if (!response.ok) {
           throw new Error('공지사항을 불러오는데 실패했습니다.');
         }
@@ -68,7 +68,7 @@ function NoticeBoard() {
       return; // 함수 종료
     }
     try {
-      const response = await fetch(`http://220.69.241.126:8080/api/notices/${id}`, {
+      const response = await fetch(`/api/notices/${id}`, {
         method: 'DELETE',
       });
       if (!response.ok) {
@@ -86,7 +86,7 @@ function NoticeBoard() {
   // 공지사항을 수정하는 함수
   const onUpdate = async (updatedNotice) => {
     try {
-      const response = await fetch(`http://220.69.241.126:8080/api/notices/${updatedNotice.id}`, {
+      const response = await fetch(`/api/notices/${updatedNotice.id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -116,7 +116,8 @@ function NoticeBoard() {
     return new Date(dateString).toLocaleDateString('ko-KR', options);
   };
 
-  const handleKakaoLogout = () => {
+  const handleKakaoLogout = async () => {
+    await requestLogout();
     dispatch(logoutAction()); // 로그아웃 액션 디스패치
   };
 

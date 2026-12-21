@@ -10,7 +10,7 @@ import servicesImage4 from './Image/특징4.webp';
 // eslint-disable-next-line no-restricted-globals
 import { Link, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { logoutAction, loginAction, setUserInfo } from './redux/action.js';
+import { logoutAction, requestLogout, loginAction, setUserInfo } from './redux/action.js';
 import './App.css';
 
 
@@ -65,7 +65,8 @@ function MainContent() {
 
     const [showLogin, setShowLogin] = useState(false);
 
-    const handleKakaoLogout = () => {
+    const handleKakaoLogout = async () => {
+        await requestLogout();
         dispatch(logoutAction()); // 로그아웃 액션 디스패치
     };
 

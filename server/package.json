@@ -1,11 +1,11 @@
 {
-  "name": "safe_guard_server",
+  "name": "safe-guard-server",
   "version": "1.0.0",
-  "description": "safe_guard 서버",
+  "description": "SAFE GUARD API 서버",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
   "author": "안상우",
   "license": "ISC",

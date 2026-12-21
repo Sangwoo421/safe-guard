@@ -9,7 +9,7 @@ function AddNoticeModal({ onAddNotice, onClose }) {
     const title = event.target.title.value;
     const content = event.target.content.value;
 
-    const apiEndpoint = 'http://localhost:8080/api/notices/';
+    const apiEndpoint = '/api/notices/';
 
     try {
       const response = await fetch(apiEndpoint, {

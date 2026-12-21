@@ -47,10 +47,10 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 
-app.use(express.static(path.join(__dirname, 'safe_guard/build')));
+app.use(express.static(path.join(__dirname, '../client/build')));
 
 app.get('/', function (req, res) {
-  res.sendFile(path.join(__dirname, 'safe_guard/build/index.html'));
+  res.sendFile(path.join(__dirname, '../client/build/index.html'));
 });
 
 app.use('/auth', authRouter);
@@ -74,5 +74,5 @@ app.listen(8080, '0.0.0.0', function () {
 // 모든 경로에 대한 리액트 앱의 index.html을 반환하는 라우트는 API 라우트들 다음에 위치시킵니다.
 
 app.get('*', function (req, res) {
-  res.sendFile(path.join(__dirname, 'safe_guard/build/index.html'));
+  res.sendFile(path.join(__dirname, '../client/build/index.html'));
 });

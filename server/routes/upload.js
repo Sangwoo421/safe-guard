@@ -26,7 +26,7 @@ router.post('/violenceVideo', upload.single('videoFile'), (req, res) => {
     res.send('File uploaded successfully.');
 });
 
-// 서버측 routes/upload.js에 추가
+
 router.get('/videos', (req, res) => {
     const uploadDir = path.join(__dirname, '..', 'uploads');
   
@@ -35,9 +35,14 @@ router.get('/videos', (req, res) => {
         console.log(err);
         return res.status(500).send("Failed to list videos.");
       }
-  
-      res.json(files);
+      // 파일명이 업로드 시각(ms)으로 시작하므로 역순 정렬하면 최신순이 된다
+      const videoFiles = files
+        .filter((file) => file.endsWith('.mp4'))
+        .sort()
+        .reverse();
+
+      res.json(videoFiles);
     });
-  });  
+  }); 
 
 module.exports = router;

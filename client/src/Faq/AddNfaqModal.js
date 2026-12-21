@@ -9,7 +9,7 @@ function AddNfaqModal({ onAddNfaq, onClose }) {
     const content = event.target.content.value;
 
     // 서버의 API 엔드포인트 URL (실제 URL로 교체 필요)
-    const apiEndpoint = 'http://220.69.241.126:8080/api/faqs/';
+    const apiEndpoint = '/api/faqs/';
 
     try {
       const response = await fetch(apiEndpoint, {

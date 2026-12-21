@@ -7,11 +7,14 @@ const router = express.Router();
 
 
 // 로그아웃 처리
-router.get('/logout', isLoggedIn, (req, res) => {
-  req.logout();
-  req.session.destroy();
-  // 로그아웃 성공 응답
-  res.status(200).json({ message: 'Logout successful' });
+router.get('/logout', isLoggedIn, (req, res, next) => {
+  // passport 0.6부터 logout은 콜백이 필수다
+  req.logout((err) => {
+    if (err) return next(err);
+    req.session.destroy(() => {
+      res.status(200).json({ message: 'Logout successful' });
+    });
+  });
 });
 
 // 카카오 로그인 요청

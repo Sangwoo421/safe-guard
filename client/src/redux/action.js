@@ -9,6 +9,10 @@ export const loginAction = () => ({
   type: LOGIN,
 });
 
+// 서버 세션을 끊는다. 화면 상태는 logoutAction으로 따로 비운다
+export const requestLogout = () =>
+  fetch('/auth/logout').catch((error) => console.error('로그아웃 요청 실패:', error));
+
 export const logoutAction = () => ({
   type: LOGOUT,
 });
